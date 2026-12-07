@@ -1,55 +1,101 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>INNER FOREST · GESTURE STUDY</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>情绪森林 · INNER FOREST</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-
-  <!-- ============ 第一页：介绍页 ============ -->
-  <section id="intro" class="page page--intro">
-    <div class="card">
-      <p class="eyebrow">INNER FOREST · GESTURE STUDY</p >
-      <h1>情绪森林</h1>
-      <p class="sub">Let your hands speak.<br />The forest will answer.</p >
-
+ 
+<!-- ======================= 视图一：封面 ======================= -->
+<main id="intro" class="view">
+  <div class="halo"></div>
+  <div class="grain"></div>
+ 
+  <section class="cover">
+    <div class="cover__left">
+      <p class="eyebrow"><span>Inner Forest</span><span class="sep"></span><span>Gesture Study</span></p>
+      <h1 class="title">情绪<span>森林</span></h1>
+      <p class="lede">让手说话，<br />森林替你回应。</p>
+      <p class="lede-en">Let your hands speak. The forest will answer.</p>
+      <div class="actions">
+        <button id="enter" class="btn"><span>进入森林</span><span class="btn__arrow">→</span></button>
+        <span class="note">需要授权摄像头 · 光线充足时更灵敏</span>
+      </div>
+    </div>
+ 
+    <div class="cover__right">
+      <p class="list-title">五种手势 · 五种天气</p>
       <ul class="gestures">
-        <li><span class="gesture-emo">😠</span> <b>生气</b> · 握拳 ✊ → 雷雨森林</li>
-        <li><span class="gesture-emo">😄</span> <span class="gesture-emo">☝️</span> <b>高兴</b> · 食指向上 → 春日暖阳</li>
-        <li><span class="gesture-emo">😨</span> <b>害怕</b> · 张开手掌 🖐 → 幽暗夜林</li>
-        <li><span class="gesture-emo">😢</span> <b>难过</b> · 剪刀手 ✌️ → 秋日落叶</li>
-        <li><span class="gesture-emo">😊</span> <span class="gesture-emo">🤟</span> <b>幸福</b> · 我爱你 → 萤火花海</li>
+        <li>
+          <span class="g__emo">✊</span>
+          <span class="g__txt"><b>生气</b><i>握拳</i></span>
+          <span class="g__out">雷雨森林</span>
+        </li>
+        <li>
+          <span class="g__emo">☝️</span>
+          <span class="g__txt"><b>高兴</b><i>食指向上</i></span>
+          <span class="g__out">春日暖阳</span>
+        </li>
+        <li>
+          <span class="g__emo">🖐</span>
+          <span class="g__txt"><b>害怕</b><i>张开手掌</i></span>
+          <span class="g__out">幽暗夜林</span>
+        </li>
+        <li>
+          <span class="g__emo">✌️</span>
+          <span class="g__txt"><b>难过</b><i>剪刀手</i></span>
+          <span class="g__out">秋日落叶</span>
+        </li>
+        <li>
+          <span class="g__emo">🤟</span>
+          <span class="g__txt"><b>幸福</b><i>我爱你</i></span>
+          <span class="g__out">萤火花海</span>
+        </li>
       </ul>
-
-      <p class="hint">需要开启摄像头才能开始，请允许浏览器访问你的摄像头。</p >
-      <button id="enter" class="btn">Enter quietly →</button>
     </div>
-    <div id="status" class="status">等待进入…</div>
   </section>
-
-  <!-- ============ 第二页：森林画布 ============ -->
-  <section id="forest" class="page page--forest hidden">
-    <div id="hud" class="hud">
-      <div class="hud-left">
-        <span id="emotion-label">INNER FOREST</span>
-        <span id="mood-label">— 平静 —</span>
-      </div>
-      <div class="hud-right">
-        <span class="kbd">V</span> 镜头 &nbsp;
-        <span class="kbd">I</span> 信息 &nbsp;
-        <span class="kbd">C</span> 清空 &nbsp;
-        <span class="kbd">S</span> 保存 &nbsp;
-        <span class="kbd">Esc</span> 返回
-      </div>
+ 
+  <footer class="foot">p5.js · MediaPipe Hands</footer>
+</main>
+ 
+<!-- ======================= 视图二：森林 ======================= -->
+<main id="forest" class="view hidden">
+  <div id="skyA" class="sky"></div>
+  <div id="skyB" class="sky"></div>
+  <div id="stage" class="stage"></div>
+  <div class="vignette"></div>
+ 
+  <header class="hud">
+    <div class="hud__emo" id="moodEmoji">🌿</div>
+    <div class="hud__text">
+      <strong id="moodName">平静</strong>
+      <em id="moodTip">浅浅地呼吸</em>
     </div>
-    <div id="status" class="status">把手伸到摄像头前，做一个手势 ✋</div>
-  </section>
-
-  <!-- p5.js + 声音库（只引用一次） -->
-  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/addons/p5.sound.min.js"></script>
-  <script src="sketch.js"></script>
+  </header>
+ 
+  <div class="keys">
+    <span><kbd>V</kbd>镜头</span>
+    <span><kbd>I</kbd>标注</span>
+    <span><kbd>C</kbd>清空</span>
+    <span><kbd>S</kbd>保存</span>
+    <span><kbd>Esc</kbd>返回</span>
+  </div>
+ 
+  <div id="toast" class="toast"></div>
+ 
+  <div id="boot" class="boot">
+    <div class="boot__inner">
+      <div class="boot__ring"></div>
+      <p id="bootText">正在准备摄像头…</p>
+    </div>
+  </div>
+</main>
+ 
+<script src="https://fastly.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/p5@1.9.4/lib/addons/p5.sound.min.js"></script>
+<script src="./sketch.js"></script>
 </body>
 </html>
